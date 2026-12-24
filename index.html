@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shivam Billing</title>
+<meta name="theme-color" content="#d9622b">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<style>
+:root{--bg:#fbf7f2;--card:#fff;--tx:#241c15;--mut:#7a6d60;--ac:#d9622b;--acx:#fff;--bd:#eadfd2;--in:#fffdfa;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17120e;--card:#221b15;--tx:#f4ece3;--mut:#a89a8b;--ac:#f0824a;--acx:#1a120b;--bd:#3a2f26;--in:#1b1510}}
+:root[data-theme="dark"]{--bg:#17120e;--card:#221b15;--tx:#f4ece3;--mut:#a89a8b;--ac:#f0824a;--acx:#1a120b;--bd:#3a2f26;--in:#1b1510}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 16px}
+h1{font-size:22px;margin:0}h1 span{color:var(--ac)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:10px;cursor:pointer}
+button.p{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:3px;text-transform:uppercase;letter-spacing:.04em}
+input,textarea,select{width:100%;font:inherit;color:var(--tx);background:var(--in);border:1px solid var(--bd);border-radius:8px;padding:8px 10px}
+textarea{resize:vertical;min-height:60px}
+h2{font-size:14px;margin:0 0 10px;color:var(--ac);text-transform:uppercase;letter-spacing:.06em}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th{text-align:left;font-size:12px;color:var(--mut);padding:4px 6px;text-transform:uppercase}
+td{padding:4px 6px;vertical-align:middle}
+td.amt{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+td.x button{padding:4px 9px;color:var(--mut)}
+.tot{margin-left:auto;max-width:320px}
+.tot div{display:flex;justify-content:space-between;padding:4px 0}
+.tot .g{border-top:2px solid var(--ac);margin-top:6px;padding-top:8px;font-size:20px;font-weight:700}
+.tot input{width:80px;text-align:right;padding:4px 8px}
+.status{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--ac);color:var(--acx);font-size:12px;font-weight:600}
+.saved{margin:0;padding:0;list-style:none}
+.saved li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--bd)}
+.saved li:first-child{border-top:0}
+.mut{color:var(--mut);font-size:13px}
+.pi{display:none}
+@page{size:A4;margin:12mm}
+.ph{display:none;align-items:center;gap:14px;border-bottom:3px solid #d9622b;padding-bottom:10px;margin-bottom:14px}.phn{font-size:24px;font-weight:700}.phi{font-size:26px;font-weight:800;letter-spacing:.08em;color:#d9622b}
+@page{size:A4;margin:12mm}
+@media print{header,.noprint,.np{display:none!important}.ph{display:flex!important}.pi{display:block;margin:0 0 8px;font-size:26px;letter-spacing:.08em}.wrap{max-width:none;padding:0}body{background:#fff;color:#000;font-size:13px}.card{border:0;border-bottom:1px solid #ccc;border-radius:0;background:#fff;padding:10px 0;margin:0;break-inside:avoid}input,textarea,select{border:0;background:transparent;color:#000;padding:0;appearance:none;-webkit-appearance:none;resize:none;min-height:0}h2,.tot .g{color:#000}td.x,th.x{display:none}.scroll{overflow:visible}table{min-width:0}th{color:#000;border-bottom:1px solid #000}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="ph"><img src="logo.svg" width="72" height="72" alt=""><div><div id="phn" class="phn"></div><div id="pha" class="mut"></div></div><div style="margin-left:auto;text-align:right"><div class="phi">INVOICE</div><div id="phm" class="mut"></div></div></div>
+<header>
+  <h1 style="display:flex;align-items:center;gap:10px"><img src="logo.svg" width="36" height="36" alt="" style="border-radius:9px"><span>Shivam <span>Billing</span></span></h1>
+  <div class="btns">
+    <button id="inst" style="display:none">Install app</button>
+    <button id="new">New</button>
+    <button id="save">Save</button>
+    <button class="p" id="print">Print / PDF</button>
+  </div>
+</header>
+<h1 class="pi">INVOICE</h1>
+
+<div class="card">
+  <div class="grid">
+    <div class="np"><label>Your business</label><input id="biz" placeholder="Business name"></div>
+    <div class="np"><label>Business address</label><input id="bizc" placeholder="Address · phone · email"></div>
+    <div><label>Invoice no.</label><input id="no"></div>
+    <div><label>Status</label><select id="st"><option>Draft</option><option>Sent</option><option>Paid</option><option>Overdue</option></select></div>
+    <div><label>Issue date</label><input id="d1" type="date"></div>
+    <div><label>Due date</label><input id="d2" type="date"></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Bill to</h2>
+  <div class="grid">
+    <div><label>Client name</label><input id="cn" placeholder="Client or company"></div>
+    <div><label>Client contact</label><input id="cc" placeholder="Email · address"></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Items</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Description</th><th style="width:80px">Qty</th><th style="width:110px">Rate</th><th style="text-align:right;width:110px">Amount</th><th class="x" style="width:44px"></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <p class="noprint"><button id="add">+ Add item</button></p>
+  <div class="tot">
+    <div><span>Subtotal</span><span id="sub"></span></div>
+    <div><span>Discount %</span><input id="disc" type="number" min="0" step="any" value="0"></div>
+    <div><span>Tax / GST %</span><input id="tax" type="number" min="0" step="any" value="18"></div>
+    <div class="g"><span>Total</span><span id="grand"></span></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="grid">
+    <div><label>Currency</label><select id="cur"><option value="INR">₹ INR</option><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option></select></div>
+    <div><label>Notes / payment details</label><textarea id="notes" placeholder="UPI ID, bank details, thank-you note…"></textarea></div>
+  </div>
+</div>
+
+<div class="card noprint">
+  <h2>Saved invoices</h2>
+  <ul class="saved" id="list"></ul>
+  <p class="mut" id="hint" style="margin:6px 0 10px">Saved in this browser only. Use backup to move invoices to another device.</p>
+  <div class="btns"><button id="exp">Export backup</button><button id="imp">Import backup</button><input id="file" type="file" accept="application/json,.json" style="display:none"></div>
+</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const KEY='quickbill:v1';
+let store=[];
+try{store=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){store=[]}
+const loc={INR:'en-IN',USD:'en-US',EUR:'de-DE',GBP:'en-GB'};
+const fmt=n=>{try{return new Intl.NumberFormat(loc[$('cur').value],{style:'currency',currency:$('cur').value}).format(n||0)}catch(e){return (n||0).toFixed(2)}};
+const today=()=>new Date().toISOString().slice(0,10);
+const plus=d=>{const x=new Date();x.setDate(x.getDate()+d);return x.toISOString().slice(0,10)};
+const nextNo=()=>'INV-'+String(store.length+1).padStart(4,'0');
+
+function row(it={d:'',q:1,r:0}){
+  const tr=document.createElement('tr');
+  tr.innerHTML='<td><input class="d" placeholder="Item or service"></td><td><input class="q" type="number" min="0" step="any"></td><td><input class="r" type="number" min="0" step="any"></td><td class="amt">0</td><td class="x"><button title="Remove">✕</button></td>';
+  tr.querySelector('.d').value=it.d;tr.querySelector('.q').value=it.q;tr.querySelector('.r').value=it.r;
+  tr.querySelector('button').onclick=()=>{tr.remove();calc()};
+  tr.addEventListener('input',calc);
+  $('rows').appendChild(tr);
+}
+function items(){return [...$('rows').children].map(t=>({d:t.querySelector('.d').value,q:+t.querySelector('.q').value||0,r:+t.querySelector('.r').value||0}))}
+function calc(){
+  let sub=0;
+  [...$('rows').children].forEach(t=>{const a=(+t.querySelector('.q').value||0)*(+t.querySelector('.r').value||0);sub+=a;t.querySelector('.amt').textContent=fmt(a)});
+  const after=sub*(1-(+$('disc').value||0)/100);
+  const g=after*(1+(+$('tax').value||0)/100);
+  $('sub').textContent=fmt(sub);$('grand').textContent=fmt(g);
+  return g;
+}
+const F=['biz','bizc','no','st','d1','d2','cn','cc','disc','tax','cur','notes'];
+function data(){const o={items:items()};F.forEach(f=>o[f]=$(f).value);o.total=calc();return o}
+function load(o){F.forEach(f=>$(f).value=o[f]??'');$('rows').innerHTML='';(o.items&&o.items.length?o.items:[undefined]).forEach(i=>row(i));calc()}
+function fresh(){load({no:nextNo(),st:'Draft',d1:today(),d2:plus(14),disc:0,tax:18,cur:$('cur').value||'INR',biz:$('biz').value,bizc:$('bizc').value,notes:$('notes').value,items:[{d:'',q:1,r:0}]})}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+function render(){
+  const ul=$('list');ul.innerHTML='';
+  if(!store.length){ul.innerHTML='<li class="mut">No saved invoices yet.</li>';return}
+  store.forEach((o,i)=>{
+    const li=document.createElement('li');
+    const cur=$('cur').value;$('cur').value=o.cur;const t=fmt(o.total);$('cur').value=cur;
+    li.innerHTML='<span><b></b> · <span class="mut"></span></span><span><span class="status"></span> <button class="o">Open</button> <button class="del">✕</button></span>';
+    li.querySelector('b').textContent=o.no||'Untitled';
+    li.querySelector('.mut').textContent=(o.cn||'No client')+' · '+t;
+    li.querySelector('.status').textContent=o.st;
+    li.querySelector('.o').onclick=()=>{load(o);scrollTo({top:0,behavior:'smooth'})};
+    li.querySelector('.del').onclick=()=>{store.splice(i,1);persist();render()};
+    ul.appendChild(li);
+  });
+}
+$('add').onclick=()=>row();
+$('save').onclick=()=>{const o=data();const i=store.findIndex(s=>s.no===o.no);if(i>=0)store[i]=o;else store.unshift(o);persist();render();$('hint').textContent='Saved '+o.no+' – stored in this browser only.'};
+$('new').onclick=fresh;
+$('print').onclick=()=>window.print();
+['disc','tax','cur'].forEach(f=>$(f).addEventListener('input',()=>{calc();}));
+let biz={n:'Shivam Textile',a:'D-253, Safal 4 (Sumel Business Park), Amdupura, Ahmedabad, Gujarat'};
+try{const b=JSON.parse(localStorage.getItem('quickbill:biz')||'null');if(b&&b.n)biz=b}catch(e){}
+$('biz').value=biz.n;$('bizc').value=biz.a;
+['biz','bizc'].forEach(f=>$(f).addEventListener('input',()=>{try{localStorage.setItem('quickbill:biz',JSON.stringify({n:$('biz').value,a:$('bizc').value}))}catch(e){}}));
+addEventListener('beforeprint',()=>{$('phn').textContent=$('biz').value;$('pha').textContent=$('bizc').value;$('phm').textContent=$('no').value+' · Issued '+$('d1').value+' · Due '+$('d2').value});
+let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').style.display=''});
+$('inst').onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;$('inst').style.display='none'}};
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+$('exp').onclick=()=>{const b=new Blob([JSON.stringify({biz:{n:$('biz').value,a:$('bizc').value},invoices:store},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='shivam-billing-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('imp').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());const inv=Array.isArray(j)?j:j.invoices;if(!Array.isArray(inv))throw 0;let n=0;inv.forEach(o=>{if(!o||typeof o!=='object')return;const i=store.findIndex(s=>s.no===o.no);if(i>=0)store[i]=o;else store.push(o);n++});if(j.biz&&j.biz.n){$('biz').value=j.biz.n;$('bizc').value=j.biz.a||'';try{localStorage.setItem('quickbill:biz',JSON.stringify(j.biz))}catch(x){}}persist();render();$('hint').textContent='Imported '+n+' invoice(s).'}catch(x){$('hint').textContent='That file isn’t a valid backup.'}};
+fresh();render();
+</script>
+</body>
+</html>
